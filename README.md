@@ -22,7 +22,14 @@
 - Data in de database opslaan (Accounts, boeken titels, auteurs, datum voor het lenen etc.) (must have)
 - Website waar je de boeken kan selecteren en lenen met een vaste datum waar de persoon aan moet houden (must have)
 - Accounts met de boeken te koppelen als ze het lenen met een datum (could have)
-- 
+
+# User flow
+- the student looking for book in the closet/table.
+- the student choose one of the book.
+- the student write the his/her student_id in the system.
+- the student also write the book_id and the book's title in the system.
+- the student click submit to borrow the book.
+- the screen show the return date.
 
 # Planning
 - 19 November: Functionaliteiten bespreken en plannen

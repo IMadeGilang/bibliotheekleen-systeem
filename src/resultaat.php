@@ -1,17 +1,38 @@
 <?php
-    $conn = require_once "partials/dbconn.php";
+$conn = require_once "partials/dbconn.php";
 
-     $stmt = $conn->prepare("SELECT * FROM lening");
-        $stmt->execute();
-        $result = $stmt->get_result();
-        if ($result->num_rows === 0)
-            exit('No rows');
-        $row = $result->fetch_assoc();
+if (isset($_GET["id"])) {
 
-        echo $row['student_id'];
+    $lening_id = $_GET["id"];
 
-        $stmt->close();
-   
+    $stmt = $conn->prepare("
+        SELECT lening_datum, retour_datum, book_id
+        FROM lening
+        WHERE lening_id = ?
+    ");
+
+    $stmt->bind_param("i", $lening_id);
+    $stmt->execute();
+
+    $result = $stmt->get_result();
+
+    if ($row = $result->fetch_assoc()) {
+
+        echo "u leent dit boek: (misschien straks voeg de titel van het boek hier toe)" .  htmlspecialchars($row["book_id"]);
+        echo "<br>";
+        echo "Leen datum: " . htmlspecialchars($row["lening_datum"]);
+        echo "<br>";
+
+        echo "Retour datum: " . htmlspecialchars($row["retour_datum"]);
+
+    } else {
+        echo "Loan not found.";
+    }
+
+    $stmt->close();
+}
+
+$conn->close();
 ?>
 
 <!DOCTYPE html>

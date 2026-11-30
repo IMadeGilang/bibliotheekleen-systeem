@@ -4,12 +4,15 @@ $conn = require_once "partials/dbconn.php";
         $studentnummer = htmlspecialchars(trim($_POST["student_nummer"]));
         $boekid = htmlspecialchars(trim($_POST["boek_id"]));
 
-        $stmt = $conn->prepare("INSERT INTO lening (student_id, book_id) 
-                                VALUES (?,?)");
+        $stmt = $conn->prepare("
+            INSERT INTO lening (student_id, book_id, lening_datum, retour_datum)
+            VALUES (?, ?, CURDATE(), DATE_ADD(CURDATE(), INTERVAL 14 DAY))
+            ");
         $stmt->bind_param("ss", $studentnummer, $boekid);
         $stmt->execute();
+        $lening_id = $conn->insert_id;
         $stmt->close();
-        header("Location: resultaat.php");
+        header("Location: resultaat.php?id=" . $lening_id);
         exit;
 
         echo $studentnummer;

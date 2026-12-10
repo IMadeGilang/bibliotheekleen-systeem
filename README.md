@@ -50,7 +50,7 @@
 - Klik op "open in terminal"
 - Type "docker compose up"
 - Open docker
-- Klik op het pijltje naar rechts naast de active container
+- Klik op het blauwe pijltje naar rechts naast de active container
 - Klik op de blauwe link met de naam "8080:80"
 - Type "/test.php" in je browser zoekbalk naast het webadres "http://localhost:8080/"
 

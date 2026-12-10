@@ -5,7 +5,7 @@ $conn = require_once "partials/dbconn.php";
         $boekid = htmlspecialchars(trim($_POST["boek_id"]));
 
         $stmt = $conn->prepare("
-            INSERT INTO lening (student_id, book_id, lening_datum, retour_datum)
+            INSERT INTO lening (student_id, boek_id, lening_datum, retour_datum)
             VALUES (?, ?, CURDATE(), DATE_ADD(CURDATE(), INTERVAL 14 DAY))
             ");
         $stmt->bind_param("ss", $studentnummer, $boekid);
@@ -36,7 +36,7 @@ $conn = require_once "partials/dbconn.php";
         <input type="text" name="student_nummer" required>
         <br><br>
 
-        <label>Boek ID:</label><br>
+        <label>Boek id:</label><br>
         <input type="text" name="boek_id" required>
         <br><br>
 

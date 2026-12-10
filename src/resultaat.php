@@ -6,7 +6,7 @@ if (isset($_GET["id"])) {
     $lening_id = $_GET["id"];
 
     $stmt = $conn->prepare("
-        SELECT lening_datum, retour_datum, book_id
+        SELECT lening_datum, retour_datum, boek_id
         FROM lening
         WHERE lening_id = ?
     ");
@@ -18,7 +18,7 @@ if (isset($_GET["id"])) {
 
     if ($row = $result->fetch_assoc()) {
 
-        echo "u leent dit boek: (misschien straks voeg de titel van het boek hier toe)" .  htmlspecialchars($row["book_id"]);
+        echo "u leent dit boek: (misschien straks voeg de titel van het boek hier toe)" .  htmlspecialchars($row["boek_id"]);
         echo "<br>";
         echo "Leen datum: " . htmlspecialchars($row["lening_datum"]);
         echo "<br>";

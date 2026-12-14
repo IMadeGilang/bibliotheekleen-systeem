@@ -54,4 +54,11 @@
 - Klik op de blauwe link met de naam "8080:80"
 - Type "/test.php" in je browser zoekbalk naast het webadres "http://localhost:8080/"
 
-  
+  # Database downloaden
+
+  - Ga naar docker
+  - Klik op de blauwwe link met de naam "8081:80"
+  - Voer het wachtwoord "rootpassword" in
+  - Klik op import
+  - Klik op browse, ga naar de repository die je hebt gedownload en klik op het bestand met de naam "library_db.sql"
+  - Scroll naar beneden en klik op import
